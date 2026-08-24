@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelRisk AI - Risk Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-virus"></i>
+                <span>TravelRisk AI</span>
+            </div>
+            <div class="nav-links">
+                <span class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userNameDisplay">Traveler</span>
+                </span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1><i class="fas fa-robot"></i> AI Risk Intelligence Dashboard</h1>
+            <p>Real-time travel risk assessment powered by machine learning</p>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid">
+            <!-- Risk Parameters Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Travel Parameters</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                        <select id="destination" class="form-control">
+                            <option value="tokyo">🇯🇵 Tokyo, Japan</option>
+                            <option value="london">🇬🇧 London, UK</option>
+                            <option value="nyc">🇺🇸 New York, USA</option>
+                            <option value="dubai">🇦🇪 Dubai, UAE</option>
+                            <option value="sydney">🇦🇺 Sydney, Australia</option>
+                            <option value="paris">🇫🇷 Paris, France</option>
+                            <option value="bangkok">🇹🇭 Bangkok, Thailand</option>
+                            <option value="rio">🇧🇷 Rio de Janeiro, Brazil</option>
+                            <option value="capetown">🇿🇦 Cape Town, South Africa</option>
+                            <option value="mumbai">🇮🇳 Mumbai, India</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Travel Season</label>
+                        <select id="season" class="form-control">
+                            <option value="spring">🌸 Spring (Mar-May)</option>
+                            <option value="summer">☀️ Summer (Jun-Aug)</option>
+                            <option value="autumn">🍂 Autumn (Sep-Nov)</option>
+                            <option value="winter">❄️ Winter (Dec-Feb)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Traveler Type</label>
+                        <select id="travelerType" class="form-control">
+                            <option value="solo">🧑 Solo Traveler</option>
+                            <option value="family">👨‍👩‍👧 Family</option>
+                            <option value="business">💼 Business</option>
+                            <option value="backpacker">🎒 Backpacker</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-thermometer-half"></i> Weather Condition</label>
+                        <select id="weather" class="form-control">
+                            <option value="clear">☀️ Clear/Sunny</option>
+                            <option value="rain">🌧️ Rainy</option>
+                            <option value="storm">⛈️ Storm/Cyclone</option>
+                            <option value="snow">❄️ Snow/Ice</option>
+                            <option value="heatwave">🔥 Heatwave</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-shield-alt"></i> Danger Zone Level</label>
+                        <select id="dangerZone" class="form-control">
+                            <option value="low">🟢 Low Risk Zone</option>
+                            <option value="medium">🟡 Medium - Caution Advised</option>
+                            <option value="high">🔴 High Danger Zone</option>
+                            <option value="extreme">⚫ Extreme - No Go Area</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-gavel"></i> Crime Hotspot Index</label>
+                        <select id="crimeIndex" class="form-control">
+                            <option value="low">🟢 Low Crime Rate</option>
+                            <option value="moderate">🟠 Moderate Petty Crime</option>
+                            <option value="high">🔴 High Violent Crime</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" onclick="calculateRisk()">
+                        <i class="fas fa-microchip"></i> Run AI Risk Prediction
+                    </button>
+                </div>
+            </div>
+
+            <!-- Risk Meter Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Live Risk Assessment</h3>
+                </div>
+                <div class="card-body">
+                    <div class="risk-meter">
+                        <div class="risk-score-container">
+                            <div class="risk-score-label">Overall Risk Score</div>
+                            <div class="risk-score-value" id="riskScore">--</div>
+                            <div class="risk-score-max">/ 100</div>
+                        </div>
+                        <div class="risk-bar">
+                            <div class="risk-fill" id="riskFill" style="width: 0%"></div>
+                        </div>
+                        <div class="risk-category" id="riskCategory">—</div>
+                    </div>
+
+                    <div class="risk-breakdown">
+                        <h4><i class="fas fa-chart-pie"></i> Risk Components</h4>
+                        <div class="breakdown-item">
+                            <span><i class="fas fa-thermometer"></i> Weather Risk</span>
+                            <span id="weatherRisk">—</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span><i class="fas fa-skull-crosswalk"></i> Danger Zone Risk</span>
+                            <span id="dangerRisk">—</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span><i class="fas fa-gavel"></i> Crime Risk</span>
+                            <span id="crimeRisk">—</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span><i class="fas fa-virus"></i> Health Risk</span>
+                            <span id="healthRisk">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zones Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Active Danger Zones</h3>
+                </div>
+                <div class="card-body">
+                    <div id="dangerZonesList" class="danger-zones-list">
+                        <!-- Dynamic content -->
+                    </div>
+                    <div class="alert-banner" id="alertBanner">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="alertMessage">Select destination to view danger zones</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crime Hotspots Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-crosshairs"></i>
+                    <h3>Crime Hotspots</h3>
+                </div>
+                <div class="card-body">
+                    <div id="crimeHotspots" class="crime-hotspots">
+                        <!-- Dynamic content -->
+                    </div>
+                    <div class="crime-trend">
+                        <i class="fas fa-chart-simple"></i>
+                        <span id="crimeTrend">Loading crime data...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendation Card -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Travel Advisory</h3>
+                </div>
+                <div class="card-body">
+                    <div class="ai-recommendation" id="aiAdvice">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>AI Analysis:</strong>
+                            <p id="recommendationText">Click "Run AI Risk Prediction" to get personalized travel advice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Tips Card -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <i class="fas fa-list-check"></i>
+                    <h3>Safety Recommendations</h3>
+                </div>
+                <div class="card-body">
+                    <div class="tips-grid" id="safetyTips">
+                        <div class="tip-item">
+                            <i class="fas fa-passport"></i>
+                            <span>Keep digital & physical copies of passport</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Save local emergency numbers</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Get comprehensive travel insurance</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Share itinerary with family/friends</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="risk-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to TravelRisk AI Dashboard</h1>
+</body>
+</html>
